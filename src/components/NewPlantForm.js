@@ -14,7 +14,7 @@ function NewPlantForm({ addPlant }) {
     const newPlant = {
       name: name,
       image: image,
-      price: parseFloat(price),
+      price: price,  // ✅ Keep as string, don't parse
     };
 
     // Call the addPlant function passed from parent
