@@ -48,15 +48,15 @@ function PlantCard({ plant, updatePlantPrice, deletePlant }) {
           </button>
         </form>
       ) : (
-        <p>
-          Price: ${plant.price}
+        <>
+          <p>Price: {plant.price}</p>
           <button
             onClick={() => setIsEditing(true)}
-            style={{ marginLeft: "10px", fontSize: "12px" }}
+            style={{ marginBottom: "10px", fontSize: "12px" }}
           >
             Edit Price
           </button>
-        </p>
+        </>
       )}
 
       {/* PHASE 2 - Feature 3: Stock toggle button */}
@@ -65,20 +65,22 @@ function PlantCard({ plant, updatePlantPrice, deletePlant }) {
           In Stock
         </button>
       ) : (
-        <button onClick={handleToggleStock}>Sold Out</button>
+        <button onClick={handleToggleStock}>Out of Stock</button>
       )}
 
-      {/* PHASE 3 - Feature 6: Delete button */}
-      <button
-        onClick={handleDelete}
-        style={{
-          marginTop: "10px",
-          backgroundColor: "#dc3545",
-          color: "white",
-        }}
-      >
-        Delete Plant
-      </button>
+      {/* PHASE 3 - Feature 6: Delete button - Only show if functions are passed */}
+      {deletePlant && (
+        <button
+          onClick={handleDelete}
+          style={{
+            marginTop: "10px",
+            backgroundColor: "#dc3545",
+            color: "white",
+          }}
+        >
+          Delete Plant
+        </button>
+      )}
     </li>
   );
 }
